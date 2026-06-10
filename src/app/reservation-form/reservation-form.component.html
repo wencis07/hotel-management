@@ -1,0 +1,77 @@
+<div class="page-wrapper">
+
+  <!-- Back Button -->
+  <div class="top-bar">
+    <button (click)="goBack()" class="btn-back">← Back</button>
+  </div>
+
+  <div class="form-card">
+
+    <!-- Header -->
+    <div class="form-header">
+      <h1>🏨 Hotel Reservation</h1>
+      <p>Fill in the details below to book your stay</p>
+    </div>
+
+    <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+
+      <!-- Guest Info Section -->
+      <div class="section-title">Guest Information</div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Guest Name</label>
+          <input type="text" formControlName="guestName" placeholder="Juan Dela Cruz" />
+          <span class="error" *ngIf="reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched">
+            Guest Name is required.
+          </span>
+        </div>
+
+        <div class="field">
+          <label>Guest Email</label>
+          <input type="email" formControlName="guestEmail" placeholder="juan@example.com" />
+          <span class="error" *ngIf="reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched">
+            Guest Email is required.
+          </span>
+        </div>
+      </div>
+
+      <!-- Stay Details Section -->
+      <div class="section-title">Stay Details</div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Check-In Date</label>
+          <input type="date" formControlName="checkInDate" />
+          <span class="error" *ngIf="reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched">
+            Check-In Date is required.
+          </span>
+        </div>
+
+        <div class="field">
+          <label>Check-Out Date</label>
+          <input type="date" formControlName="checkOutDate" />
+          <span class="error" *ngIf="reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched">
+            Check-Out Date is required.
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Room Number</label>
+          <input type="number" formControlName="roomNumber" placeholder="e.g. 101" />
+          <span class="error" *ngIf="reservationForm.get('roomNumber')?.invalid && reservationForm.get('roomNumber')?.touched">
+            Room Number is required and must be a number.
+          </span>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="!reservationForm.valid" class="btn-submit">
+        Confirm Reservation
+      </button>
+
+    </form>
+  </div>
+
+</div>
